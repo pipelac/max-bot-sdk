@@ -80,23 +80,7 @@ try {
         throw "Python 3.8+ is required for validate-docs and pre-commit checks."
     }
 
-    # 3. Установка зависимостей Composer
-    if (-not $SkipInstall) {
-        Write-Output "[INFO] Installing Composer dependencies..."
-        $prevPref = $ErrorActionPreference
-        $ErrorActionPreference = 'Continue'
-        & composer install --no-interaction --prefer-dist --no-progress
-        $installCode = $LASTEXITCODE
-        $ErrorActionPreference = $prevPref
-        if ($installCode -ne 0) {
-            throw "composer install failed with exit code $installCode"
-        }
-        Write-Output "[OK] Composer dependencies installed"
-    } else {
-        Write-Output "[WARN] Skipping composer install (-SkipInstall)"
-    }
-
-    # 4. Создание .env из .env.example без секретов
+    # 3. Создание .env из .env.example без секретов (до composer install)
     $envFile = Join-Path $repoRoot ".env"
     $envExample = Join-Path $repoRoot ".env.example"
     if ((-not (Test-Path $envFile)) -and (Test-Path $envExample)) {
@@ -111,6 +95,22 @@ try {
         throw ".env is NOT ignored by .gitignore (P0 violation)"
     }
     Write-Output "[OK] .env is ignored by Git"
+
+    # 4. Установка зависимостей Composer
+    if (-not $SkipInstall) {
+        Write-Output "[INFO] Installing Composer dependencies..."
+        $prevPref = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
+        & composer install --no-interaction --prefer-dist --no-progress
+        $installCode = $LASTEXITCODE
+        $ErrorActionPreference = $prevPref
+        if ($installCode -ne 0) {
+            throw "composer install failed with exit code $installCode (check network or Composer auth.json / GITHUB_TOKEN, or re-run with -SkipInstall)"
+        }
+        Write-Output "[OK] Composer dependencies installed"
+    } else {
+        Write-Output "[WARN] Skipping composer install (-SkipInstall)"
+    }
 
     # 5. Smoke-валидация
     $prevPref = $ErrorActionPreference

@@ -65,16 +65,7 @@ if [ -z "$PYTHON_BIN" ]; then
 fi
 printf '[OK] Python found (%s)\n' "$PYTHON_BIN"
 
-# 3. Установка зависимостей Composer
-if [ "$SKIP_INSTALL" -eq 0 ]; then
-  printf '[INFO] Installing Composer dependencies...\n'
-  composer install --no-interaction --prefer-dist --no-progress
-  printf '[OK] Composer dependencies installed\n'
-else
-  printf '[WARN] Skipping composer install (--skip-install)\n'
-fi
-
-# 4. Создание .env из .env.example без секретов
+# 3. Создание .env из .env.example без секретов (до composer install)
 if [ ! -f ".env" ] && [ -f ".env.example" ]; then
   cp .env.example .env
   printf '[OK] Created .env from .env.example (fill MAX_BOT_TOKEN locally; never commit)\n'
@@ -87,6 +78,18 @@ if ! git check-ignore -q .env; then
   exit 1
 fi
 printf '[OK] .env is ignored by Git\n'
+
+# 4. Установка зависимостей Composer
+if [ "$SKIP_INSTALL" -eq 0 ]; then
+  printf '[INFO] Installing Composer dependencies...\n'
+  if ! composer install --no-interaction --prefer-dist --no-progress; then
+    printf '[FAIL] composer install failed (check network or Composer auth.json / GITHUB_TOKEN, or re-run with --skip-install)\n' >&2
+    exit 1
+  fi
+  printf '[OK] Composer dependencies installed\n'
+else
+  printf '[WARN] Skipping composer install (--skip-install)\n'
+fi
 
 # 5. Smoke-валидация
 composer validate --strict --no-interaction
