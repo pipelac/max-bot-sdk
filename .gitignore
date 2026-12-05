@@ -1,15 +1,26 @@
 # Зависимости
 /vendor/
+# Политика Packagist для библиотек (type=library): composer.lock не коммитится
 composer.lock
 
-# Конфигурация с секретами
+# Конфигурация и секреты (P0: Zero Plaintext Secrets)
 /cfg/config.ini
+.env
+.env.local
+.env.*.local
+*.local
+*.pem
+*.key
+*_rsa
+*_ed25519
 
-# Кеш и build
+# Кеш, покрытие и артефакты сборки
 /.phpunit.result.cache
 /.phpunit.cache/
 /.php-cs-fixer.cache
 /build/
+/coverage/
+/sbom*.json
 
 # IDE
 .idea/
@@ -23,5 +34,5 @@ composer.lock
 Thumbs.db
 desktop.ini
 
-# ��������� ������������
+# Временные материалы рефакторинга
 docs/refactoring/

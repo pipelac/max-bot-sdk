@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+# Pre-push hook (К8): полный прогон тестов, статанализа, стиля, документации и секретов.
+set -eu
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+PYTHON_BIN=""
+for candidate in python3 python; do
+  if command -v "$candidate" >/dev/null 2>&1; then
+    if "$candidate" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 8) else 1)' >/dev/null 2>&1; then
+      PYTHON_BIN="$candidate"
+      break
+    fi
+  fi
+done
+
+if [ -z "$PYTHON_BIN" ]; then
+  printf '[FAIL] Python 3.8+ is required for .githooks/pre-push.\n' >&2
+  exit 1
+fi
+
+composer validate --strict --no-interaction
+php vendor/bin/phpunit --configuration phpunit.xml.dist --do-not-cache-result
+php vendor/bin/phpstan analyse --configuration phpstan.neon --memory-limit=512M --no-progress
+php vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --diff --allow-risky=yes --using-cache=no
+"$PYTHON_BIN" scripts/validate-docs.py
+"$PYTHON_BIN" scripts/pre-commit-check.py --all --no-php-tools

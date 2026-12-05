@@ -1,0 +1,261 @@
+{
+  "$schema": "./error_codes.schema.json",
+  "schema_version": "1.0",
+  "prefix": "MAXSDK",
+  "sdk_version": "2.4.0",
+  "errors": [
+    {
+      "code": "MAXSDK-CFG-001",
+      "subsystem": "CFG",
+      "severity": "critical",
+      "exception_class": "MaxBotSdk\\Exception\\MaxConfigException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "Отсутствует или пуст токен MAX бота (MAX_BOT_TOKEN / INI token).",
+      "remediation_hint": "Задайте непустой MAX_BOT_TOKEN в переменных окружения или ключ token в секции [max] файла cfg/config.ini.",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-CFG-002",
+      "subsystem": "CFG",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxConfigException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "Невалидный диапазон числовых параметров конфигурации (timeout 5-300, retries 0-10, rate_limit 1-100).",
+      "remediation_hint": "Приведите значения timeout, retries и rate_limit в допустимые границы контракта contracts/config.schema.json.",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-CFG-003",
+      "subsystem": "CFG",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxConfigException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "INI-файл конфигурации не найден, недоступен для чтения или повреждён.",
+      "remediation_hint": "Проверьте путь и права доступа к cfg/config.ini или перейдите на Config::fromEnvironment().",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-HTTP-001",
+      "subsystem": "HTTP",
+      "severity": "critical",
+      "exception_class": "MaxBotSdk\\Exception\\MaxConnectionException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "Не удалось инициализировать cURL handle (curl_init вернул false).",
+      "remediation_hint": "Проверьте установку расширения ext-curl, лимиты файловых дескрипторов и память процесса PHP.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-HTTP-002",
+      "subsystem": "HTTP",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxConnectionException",
+      "http_status": null,
+      "retryable": true,
+      "summary": "Сетевой сбой, таймаут или обрыв соединения cURL при обращении к MAX Bot API.",
+      "remediation_hint": "Проверьте доступность platform-api2.max.ru (HTTPS), DNS, прокси/файрвол и параметры MAX_BOT_TIMEOUT / MAX_BOT_RETRIES.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-HTTP-003",
+      "subsystem": "HTTP",
+      "severity": "critical",
+      "exception_class": "MaxBotSdk\\Exception\\MaxConnectionException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "Ошибка проверки TLS-сертификата (cURL error 60) для platform-api2.max.ru.",
+      "remediation_hint": "Установите корневые сертификаты ГУЦ Минцифры РФ в системное хранилище ОС; не отключайте verify_ssl в production.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-200",
+      "subsystem": "API",
+      "severity": "warning",
+      "exception_class": null,
+      "http_status": 200,
+      "retryable": false,
+      "summary": "Бизнес-отказ API в ответе HTTP 200 SimpleQueryResult (success: false, поле code).",
+      "remediation_hint": "Проверьте ActionResult::hasError() / getCode() или Subscription::isSuccess() / getCode() и обработайте код API (например, chat.denied, not.found).",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-400",
+      "subsystem": "API",
+      "severity": "warning",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": 400,
+      "retryable": false,
+      "summary": "Недействительный запрос к MAX Bot API (HTTP 400).",
+      "remediation_hint": "Проверьте обязательные параметры, форматы ID и ограничения payload согласно документации ресурса.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-401",
+      "subsystem": "API",
+      "severity": "critical",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": 401,
+      "retryable": false,
+      "summary": "Ошибка аутентификации MAX Bot API: неверный или отозванный токен (HTTP 401).",
+      "remediation_hint": "Проверьте актуальность MAX_BOT_TOKEN и при компрометации выполните процедуру ротации секретов без простоя.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-403",
+      "subsystem": "API",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": 403,
+      "retryable": false,
+      "summary": "Доступ запрещён: у бота недостаточно прав в чате или канале (HTTP 403).",
+      "remediation_hint": "Проверьте права бота в чате/канале (ChatAdminPermission) и наличие членства бота в целевом ресурсе.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-404",
+      "subsystem": "API",
+      "severity": "warning",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": 404,
+      "retryable": false,
+      "summary": "Запрошенный ресурс (чат, сообщение, комментарий, пользователь) не найден (HTTP 404).",
+      "remediation_hint": "Проверьте корректность идентификаторов и существование объекта в MAX API перед повторным вызовом.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-405",
+      "subsystem": "API",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": 405,
+      "retryable": false,
+      "summary": "HTTP-метод не допускается эндпоинтом MAX Bot API (HTTP 405).",
+      "remediation_hint": "Проверьте совместимость версии SDK с текущей версией OpenAPI MAX Bot API и используемым доменом.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-429",
+      "subsystem": "API",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": 429,
+      "retryable": true,
+      "summary": "Превышен лимит запросов MAX Bot API после исчерпания retry (HTTP 429).",
+      "remediation_hint": "Снизьте MAX_BOT_RATE_LIMIT (<= 30 req/s), проверьте параллельных воркеров с общим токеном и увеличьте паузы.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-500",
+      "subsystem": "API",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": 500,
+      "retryable": true,
+      "summary": "Внутренняя ошибка сервера MAX Bot API (HTTP 500/502/504) после исчерпания retry.",
+      "remediation_hint": "Проверьте статус платформы MAX, примените отложенную повторную доставку на уровне очереди хост-приложения.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-503",
+      "subsystem": "API",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": 503,
+      "retryable": true,
+      "summary": "Сервис MAX Bot API временно недоступен (HTTP 503) после исчерпания retry.",
+      "remediation_hint": "Включите circuit breaker на стороне хост-приложения и отложите некритичные рассылки до восстановления API.",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-API-900",
+      "subsystem": "API",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxApiException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "ResponseDecoder получил некорректный JSON в теле ответа API.",
+      "remediation_hint": "Проверьте промежуточный прокси/WAF, корректность baseUrl и логи статуса HTTP (без логирования токена).",
+      "runbook": "docs/runbooks/api_and_network_errors.md"
+    },
+    {
+      "code": "MAXSDK-VAL-001",
+      "subsystem": "VAL",
+      "severity": "warning",
+      "exception_class": "MaxBotSdk\\Exception\\MaxValidationException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "Нарушены ограничения текста, ID, messageId, commentId, chatLink или count (InputValidator).",
+      "remediation_hint": "Валидируйте пользовательские данные до вызова SDK (текст 1-4000 символов UTF-8, count 1-100, корректный формат ID).",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-VAL-002",
+      "subsystem": "VAL",
+      "severity": "warning",
+      "exception_class": "MaxBotSdk\\Exception\\MaxValidationException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "Невалидный URL webhook (требуется схема https://).",
+      "remediation_hint": "Укажите публичный HTTPS URL в Subscriptions::subscribe(); незащищённый http:// запрещён.",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-VAL-003",
+      "subsystem": "VAL",
+      "severity": "warning",
+      "exception_class": "MaxBotSdk\\Exception\\MaxValidationException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "Превышены лимиты inline-клавиатуры (максимум 210 кнопок, 30 рядов, 7 кнопок в ряду).",
+      "remediation_hint": "Разбейте клавиатуру на страницы (пагинация) в пределах лимитов KeyboardBuilder.",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-FILE-001",
+      "subsystem": "FILE",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxFileException",
+      "http_status": null,
+      "retryable": false,
+      "summary": "Локальный файл не найден или недоступен для чтения при загрузке (Uploads::uploadFileToUrl).",
+      "remediation_hint": "Проверьте существование файла, права доступа процесса PHP и корректность пути до вызова Uploads::uploadFile().",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-FILE-002",
+      "subsystem": "FILE",
+      "severity": "error",
+      "exception_class": "MaxBotSdk\\Exception\\MaxFileException",
+      "http_status": null,
+      "retryable": true,
+      "summary": "Сбой двухэтапной загрузки файла на CDN или отсутствие токена в ответе MAX API.",
+      "remediation_hint": "Проверьте размер/тип файла, сетевой доступ к upload URL и наличие предварительного fallbackToken для video/audio.",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-WH-001",
+      "subsystem": "WH",
+      "severity": "warning",
+      "exception_class": null,
+      "http_status": null,
+      "retryable": false,
+      "summary": "Некорректное или пустое тело входящего webhook (WebhookHandler::parseUpdate вернул null).",
+      "remediation_hint": "Отклоните запрос с HTTP 400 на стороне хост-приложения и проверьте формат JSON по contracts/webhook_update.schema.json.",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    },
+    {
+      "code": "MAXSDK-WH-002",
+      "subsystem": "WH",
+      "severity": "critical",
+      "exception_class": null,
+      "http_status": 403,
+      "retryable": false,
+      "summary": "Провал проверки секрета webhook (WebhookHandler::verifySecret вернул false).",
+      "remediation_hint": "Отклоните запрос с HTTP 401/403, проверьте заголовок X-Max-Bot-Api-Secret и при подозрении на подмену выполните ротацию секрета.",
+      "runbook": "docs/runbooks/config_validation_and_files.md"
+    }
+  ]
+}
