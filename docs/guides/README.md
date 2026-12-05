@@ -16,3 +16,6 @@
 
 - [repository_structure.md](repository_structure.md) — каноническая структура репозитория и границы зависимостей.
 - [documentation_standards.md](documentation_standards.md) — Living Docs Governance, Diátaxis и гигиена Markdown.
+- [testing_and_evals.md](testing_and_evals.md) — стандарты тестирования, покрытие, детерминизм, property/mutation-тесты (К6).
+- [engineering_standards.md](engineering_standards.md) — SRE-стандарты, таймауты, retry и контракт наблюдаемости К5 (К7).
+- [release_management.md](release_management.md) — SemVer, CycloneDX SBOM, политика лицензий и supply chain (К7).

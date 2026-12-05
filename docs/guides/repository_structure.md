@@ -10,12 +10,17 @@
 | `tests/` | Автоматические тесты PHPUnit (`MaxBotSdk\Tests\*`) | [tests/README.md](../../tests/README.md) |
 | `cfg/` | Пример INI-конфигурации (`config.ini.example`) | [cfg/README.md](../../cfg/README.md) |
 | `contracts/` | Реестр кодов ошибок и JSON-схемы (Contract-First) | [contracts/README.md](../../contracts/README.md) |
-| `docs/` | Пользовательская и инженерная документация, ADR | [docs/README.md](../README.md) |
+| `docs/` | Пользовательская и инженерная документация, ADR, AppSec, Runbooks | [docs/README.md](../README.md) |
+| `docs/guides/` | Инженерные стандарты и регламенты | [docs/guides/README.md](README.md) |
+| `docs/architecture/` | Модель данных, классификация и 152-ФЗ | [docs/architecture/README.md](../architecture/README.md) |
+| `docs/security/` | RBAC, STRIDE, ротация секретов, Break-Glass | [docs/security/README.md](../security/README.md) |
+| `docs/runbooks/` | Runbooks диагностики ошибок и отката | [docs/runbooks/README.md](../runbooks/README.md) |
+| `docs/adr/` | Архитектурные решения (MADR ADR) | [docs/adr/README.md](../adr/README.md) |
 | `scripts/` | Скрипты восстановления окружения и валидации | [scripts/README.md](../../scripts/README.md) |
 | `.agents/` | Тонкий якорь правил и локальные физические навыки | [.agents/README.md](../../.agents/README.md) |
-| `.github/` | GitHub Actions CI, шаблон PR, конфигурация Dependabot | [ci.yml](../../.github/workflows/ci.yml) |
+| `.github/` | GitHub Actions CI, шаблон PR, конфигурация Dependabot | [ci.yml](../../.github/workflows/ci.yml), [dependabot.yml](../../.github/dependabot.yml) |
 
-> Примечание: каталоги `contracts/`, `docs/architecture/`, `docs/security/`, `docs/runbooks/` и `.githooks/` добавляются в рамках соответствующих инженерных контуров (К4, К7, К8) и регистрируются здесь сразу при появлении.
+> Примечание: каталог `.githooks/` добавляется в контуре К8 и регистрируется здесь сразу при появлении.
 
 ## Границы зависимостей (Dependency Rules)
 

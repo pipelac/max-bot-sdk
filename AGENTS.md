@@ -28,6 +28,10 @@
 | Каноническая структура каталогов | [docs/guides/repository_structure.md](docs/guides/repository_structure.md) |
 | Стандарты живой документации | [docs/guides/documentation_standards.md](docs/guides/documentation_standards.md) |
 | Реестр кодов ошибок и JSON-схемы (К4) | [contracts/README.md](contracts/README.md), [contracts/error_codes.json](contracts/error_codes.json) |
+| Стандарты тестирования (К6) | [docs/guides/testing_and_evals.md](docs/guides/testing_and_evals.md) |
+| Инженерные стандарты, SRE и контракт К5 (К7) | [docs/guides/engineering_standards.md](docs/guides/engineering_standards.md) |
+| Модель данных, 152-ФЗ, AppSec и Runbooks (К7) | [docs/architecture/data_model_and_retention.md](docs/architecture/data_model_and_retention.md), [docs/security/README.md](docs/security/README.md), [docs/runbooks/README.md](docs/runbooks/README.md) |
+| Релизы, SBOM и supply chain (К7) | [docs/guides/release_management.md](docs/guides/release_management.md), [.php-version](.php-version), [.github/dependabot.yml](.github/dependabot.yml) |
 | Журнал архитектурных решений (MADR ADR) | [docs/adr/README.md](docs/adr/README.md) |
 | История релизов (SemVer) | [CHANGELOG.md](CHANGELOG.md) |
 | Процесс внесения вклада | [CONTRIBUTING.md](CONTRIBUTING.md) |
