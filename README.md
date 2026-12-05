@@ -615,6 +615,7 @@ composer cs-fix
 
 ## Документация
 
+- [Карта документации (Diátaxis, стандарты, ADR)](docs/README.md)
 - [Начало работы](docs/01-getting-started.md)
 - [Работа с сообщениями](docs/02-working-with-messages.md)
 - [Webhooks и Polling](docs/03-webhooks-and-polling.md)
@@ -625,6 +626,7 @@ composer cs-fix
 - [Примеры использования](docs/07-examples.md)
 - [CHANGELOG](CHANGELOG.md)
 - [CONTRIBUTING](CONTRIBUTING.md)
+- [SECURITY](SECURITY.md)
 
 ## Лицензия
 

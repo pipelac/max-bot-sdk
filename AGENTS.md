@@ -24,6 +24,10 @@
 | Конфигурация тестов (PHPUnit 10.5) | [phpunit.xml.dist](phpunit.xml.dist) |
 | Код-стайл (PER-CS 2.0) | [.php-cs-fixer.dist.php](.php-cs-fixer.dist.php) |
 | Обзор SDK и пользовательские гайды | [README.md](README.md) |
+| Карта документации (Map & Status, Diátaxis) | [docs/README.md](docs/README.md) |
+| Каноническая структура каталогов | [docs/guides/repository_structure.md](docs/guides/repository_structure.md) |
+| Стандарты живой документации | [docs/guides/documentation_standards.md](docs/guides/documentation_standards.md) |
+| Журнал архитектурных решений (MADR ADR) | [docs/adr/README.md](docs/adr/README.md) |
 | История релизов (SemVer) | [CHANGELOG.md](CHANGELOG.md) |
 | Процесс внесения вклада | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Политика безопасности и SLA | [SECURITY.md](SECURITY.md) |
