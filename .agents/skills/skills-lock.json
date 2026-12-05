@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "repository": "pipelac/max-bot-sdk",
+  "skills": [
+    {
+      "name": "php-engineering",
+      "path": ".agents/skills/php-engineering/SKILL.md",
+      "source": "local-adapted:pipelac/max-bot-sdk",
+      "version": "2.4.0",
+      "sha256": "db60d81b0119d559b11e7011ec9643b35fae17a544b3343b98f5bd2809386ac5"
+    },
+    {
+      "name": "repo-scan",
+      "path": ".agents/skills/repo-scan/SKILL.md",
+      "source": "local-adapted:pipelac/max-bot-sdk",
+      "version": "2.4.0",
+      "sha256": "618fb610ab66dc14efef889b4738ad3acdddfa9524138a263f9ea04b318be645"
+    },
+    {
+      "name": "tdd-workflow",
+      "path": ".agents/skills/tdd-workflow/SKILL.md",
+      "source": "local-adapted:pipelac/max-bot-sdk",
+      "version": "2.4.0",
+      "sha256": "17ce568e2cb540d9625c08eea7f761fb2ce135276c73a9d8dfed7bdfa17e10ab"
+    },
+    {
+      "name": "verification-loop",
+      "path": ".agents/skills/verification-loop/SKILL.md",
+      "source": "local-adapted:pipelac/max-bot-sdk",
+      "version": "2.4.0",
+      "sha256": "e1687f1e18bf37daf0ad0f4b503ed9a2030610dace646fea735fa534d0ae4729"
+    }
+  ]
+}
