@@ -32,7 +32,8 @@
 - [guides/README.md](guides/README.md) — индекс инженерных руководств и стандартов.
 - [guides/repository_structure.md](guides/repository_structure.md) — каноническая структура каталогов и границы зависимостей.
 - [guides/documentation_standards.md](guides/documentation_standards.md) — стандарты Living Docs Governance, Diátaxis и гигиены Markdown.
-- Локальные контракты каталогов: [src/README.md](../src/README.md), [tests/README.md](../tests/README.md), [cfg/README.md](../cfg/README.md), [scripts/README.md](../scripts/README.md), [.agents/README.md](../.agents/README.md).
+- Локальные контракты каталогов: [src/README.md](../src/README.md), [tests/README.md](../tests/README.md), [cfg/README.md](../cfg/README.md), [contracts/README.md](../contracts/README.md), [scripts/README.md](../scripts/README.md), [.agents/README.md](../.agents/README.md).
+- Машиночитаемые контракты (К4): [contracts/error_codes.json](../contracts/error_codes.json), [contracts/config.schema.json](../contracts/config.schema.json), [contracts/webhook_update.schema.json](../contracts/webhook_update.schema.json).
 - Базовые документы корня: [README.md](../README.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [SECURITY.md](../SECURITY.md), [CHANGELOG.md](../CHANGELOG.md).
 
 ### Explanation & History (Объяснения и решения)

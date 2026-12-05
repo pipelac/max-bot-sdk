@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pipelac/max-bot-sdk/contracts/webhook_update.schema.json",
+  "title": "MAX Bot API Webhook Update Schema",
+  "description": "Контракт входящего события Update (src/DTO/Update.php, src/Enum/UpdateType.php, OpenAPI v0.0.34).",
+  "type": "object",
+  "required": ["update_type", "timestamp"],
+  "additionalProperties": true,
+  "properties": {
+    "update_type": {
+      "type": "string",
+      "enum": [
+        "message_created",
+        "message_callback",
+        "message_edited",
+        "message_removed",
+        "bot_started",
+        "bot_added",
+        "bot_removed",
+        "user_added",
+        "user_removed",
+        "chat_title_changed",
+        "bot_admin_permissions_changed",
+        "comment_created",
+        "comment_edited",
+        "comment_removed",
+        "bot_stopped",
+        "dialog_cleared",
+        "dialog_muted",
+        "dialog_unmuted",
+        "dialog_removed"
+      ]
+    },
+    "timestamp": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix timestamp события в миллисекундах."
+    },
+    "chat_id": {
+      "type": ["integer", "null"]
+    },
+    "user_id": {
+      "type": ["integer", "null"]
+    },
+    "message_id": {
+      "type": ["string", "null"]
+    },
+    "bot_id": {
+      "type": ["integer", "null"]
+    },
+    "is_admin": {
+      "type": ["boolean", "null"]
+    },
+    "is_channel": {
+      "type": ["boolean", "null"]
+    },
+    "post_id": {
+      "type": ["string", "null"]
+    },
+    "muted_until": {
+      "type": ["integer", "null"]
+    },
+    "user_locale": {
+      "type": ["string", "null"]
+    },
+    "payload": {
+      "type": ["string", "null"]
+    },
+    "message": {
+      "type": ["object", "null"]
+    },
+    "comment": {
+      "type": ["object", "null"]
+    },
+    "callback": {
+      "type": ["object", "null"]
+    },
+    "user": {
+      "type": ["object", "null"],
+      "description": "В событии bot_added начиная с ноября 2026 не возвращается API (null)."
+    },
+    "admin_permissions": {
+      "type": ["array", "object", "null"]
+    },
+    "permissions": {
+      "type": ["array", "object", "null"]
+    }
+  }
+}

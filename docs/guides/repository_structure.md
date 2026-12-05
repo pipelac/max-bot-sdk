@@ -9,6 +9,7 @@
 | `src/` | Исходный код PHP SDK (`MaxBotSdk\*`, PSR-4) | [src/README.md](../../src/README.md) |
 | `tests/` | Автоматические тесты PHPUnit (`MaxBotSdk\Tests\*`) | [tests/README.md](../../tests/README.md) |
 | `cfg/` | Пример INI-конфигурации (`config.ini.example`) | [cfg/README.md](../../cfg/README.md) |
+| `contracts/` | Реестр кодов ошибок и JSON-схемы (Contract-First) | [contracts/README.md](../../contracts/README.md) |
 | `docs/` | Пользовательская и инженерная документация, ADR | [docs/README.md](../README.md) |
 | `scripts/` | Скрипты восстановления окружения и валидации | [scripts/README.md](../../scripts/README.md) |
 | `.agents/` | Тонкий якорь правил и локальные физические навыки | [.agents/README.md](../../.agents/README.md) |

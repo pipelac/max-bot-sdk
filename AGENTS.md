@@ -27,6 +27,7 @@
 | Карта документации (Map & Status, Diátaxis) | [docs/README.md](docs/README.md) |
 | Каноническая структура каталогов | [docs/guides/repository_structure.md](docs/guides/repository_structure.md) |
 | Стандарты живой документации | [docs/guides/documentation_standards.md](docs/guides/documentation_standards.md) |
+| Реестр кодов ошибок и JSON-схемы (К4) | [contracts/README.md](contracts/README.md), [contracts/error_codes.json](contracts/error_codes.json) |
 | Журнал архитектурных решений (MADR ADR) | [docs/adr/README.md](docs/adr/README.md) |
 | История релизов (SemVer) | [CHANGELOG.md](CHANGELOG.md) |
 | Процесс внесения вклада | [CONTRIBUTING.md](CONTRIBUTING.md) |

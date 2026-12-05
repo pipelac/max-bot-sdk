@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pipelac/max-bot-sdk/contracts/config.schema.json",
+  "title": "MAX Bot SDK Configuration Schema",
+  "description": "Контракт конфигурации MaxBotSdk\\Config (INI-секция [max], ENV MAX_BOT_* и ConfigBuilder).",
+  "type": "object",
+  "required": ["token"],
+  "additionalProperties": false,
+  "properties": {
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Токен бота MAX (ENV: MAX_BOT_TOKEN). Никогда не хранить в Git."
+    },
+    "timeout": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 300,
+      "default": 30,
+      "description": "Таймаут HTTP-запроса в секундах (ENV: MAX_BOT_TIMEOUT)."
+    },
+    "retries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "default": 3,
+      "description": "Число повторных попыток при 429/5xx и сетевых ошибках (ENV: MAX_BOT_RETRIES)."
+    },
+    "rate_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 30,
+      "description": "Лимит запросов в секунду (ENV: MAX_BOT_RATE_LIMIT; лимит MAX API = 30)."
+    },
+    "verify_ssl": {
+      "type": "boolean",
+      "default": true,
+      "description": "Проверка TLS-сертификатов (ENV: MAX_BOT_VERIFY_SSL; в production всегда true)."
+    },
+    "log_requests": {
+      "type": "boolean",
+      "default": true,
+      "description": "Логировать успешные HTTP-запросы через LoggerInterface (ENV: MAX_BOT_LOG_REQUESTS)."
+    },
+    "app_name": {
+      "type": "string",
+      "minLength": 1,
+      "default": "MaxBot",
+      "description": "Префикс имени приложения в сообщениях логгера (ENV: MAX_BOT_APP_NAME)."
+    }
+  }
+}
