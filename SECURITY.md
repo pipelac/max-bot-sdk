@@ -15,9 +15,9 @@
 
 **Не создавайте публичные GitHub Issues для сообщений об уязвимостях.**
 
-1. **Основной канал (рекомендуемый):** откройте приватный отчёт через
-   [GitHub Private Vulnerability Reporting](https://github.com/pipelac/max-bot-sdk/security/advisories/new).
-2. **Резервный канал:** `[УТОЧНИТЬ: резервный email для security@]` (если требуется офлайн-связь).
+- **Единственный канонический канал:** откройте приватный отчёт через
+  [GitHub Private Vulnerability Reporting](https://github.com/pipelac/max-bot-sdk/security/advisories/new).
+  Дальнейшая координация, согласование патча и CVE ведутся в приватном треде GitHub Security Advisory.
 
 ### Что включить в отчёт
 

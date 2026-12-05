@@ -180,10 +180,7 @@ jobs:
         run: composer audit --no-interaction
 
       - name: Semgrep PHP SAST
-        uses: semgrep/semgrep-action@v1
-        with:
-          config: p/php
-          generateSarif: false
+        run: docker run --rm -v "${{ github.workspace }}:/src" semgrep/semgrep semgrep scan --config p/php --error --metrics=off /src/src
 
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@v0
