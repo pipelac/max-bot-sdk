@@ -15,7 +15,7 @@
 
 - В `phpunit.xml.dist` включён `beStrictAboutTestsThatDoNotTestAnything="true"`; `composer test` запускает `phpunit --display-warnings`.
 - **Целевой стандарт:** новые и изменённые тесты не должны вызывать PHP warnings, notices или deprecations (`phpunit --fail-on-warning --fail-on-deprecation --fail-on-notice`).
-- **Зафиксированный baseline (PHP 8.5.12):** 338 тестов, 881 assertions, 5 deprecations `ReflectionMethod/Property::setAccessible()` в `tests/Unit/Http/CurlHttpClientTest.php:96,234,264,279,319`. Рост числа deprecations запрещён; устранение существующих 5 deprecations планируется отдельной задачей без смешивания с инфраструктурными изменениями.
+- **Зафиксированный baseline (PHP 8.5.12):** 338 тестов, 881 assertions, `0` warnings, `0` notices, `0` deprecations (проверяется с `--fail-on-warning --fail-on-deprecation --fail-on-notice`).
 
 ## 3. Детерминизм (`Clock` и seed)
 

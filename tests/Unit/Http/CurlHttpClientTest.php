@@ -93,7 +93,6 @@ final class CurlHttpClientTest extends TestCase
         $client = new CurlHttpClient($this->config, null, 'https://custom-api.example.com/');
         $ref = new ReflectionClass($client);
         $method = $ref->getMethod('buildUrl');
-        $method->setAccessible(true);
         $result = $method->invoke($client, '/test', []);
         self::assertSame('https://custom-api.example.com/test', $result);
     }
@@ -231,7 +230,6 @@ final class CurlHttpClientTest extends TestCase
 
         $ref = new ReflectionClass($this->client);
         $prop = $ref->getProperty('tempFiles');
-        $prop->setAccessible(true);
         $tempFiles = $prop->getValue($this->client);
         self::assertNotEmpty($tempFiles);
 
@@ -261,7 +259,6 @@ final class CurlHttpClientTest extends TestCase
 
         $ref = new ReflectionClass($this->client);
         $prop = $ref->getProperty('tempFiles');
-        $prop->setAccessible(true);
         $prop->setValue($this->client, [$tmpFile1, $tmpFile2]);
 
         $this->invokePrivate('cleanupTempFiles', []);
@@ -276,7 +273,6 @@ final class CurlHttpClientTest extends TestCase
     {
         $ref = new ReflectionClass($this->client);
         $prop = $ref->getProperty('tempFiles');
-        $prop->setAccessible(true);
         $prop->setValue($this->client, ['/nonexistent/file/path']);
 
         $this->invokePrivate('cleanupTempFiles', []);
@@ -316,7 +312,6 @@ final class CurlHttpClientTest extends TestCase
     private function invokePrivate(string $method, array $args = []): mixed
     {
         $ref = new ReflectionMethod(CurlHttpClient::class, $method);
-        $ref->setAccessible(true);
         return $ref->invokeArgs($this->client, $args);
     }
 }
