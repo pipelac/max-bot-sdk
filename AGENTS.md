@@ -38,6 +38,7 @@
 | Политика безопасности и SLA | [SECURITY.md](SECURITY.md) |
 | Переменные окружения (12-Factor) | [.env.example](.env.example) |
 | Восстановление окружения | [scripts/restore-workspace.sh](scripts/restore-workspace.sh), [scripts/restore-workspace.ps1](scripts/restore-workspace.ps1) |
+| Автоматические гейты и хуки (К8) | [.githooks/README.md](.githooks/README.md), [scripts/validate-docs.py](scripts/validate-docs.py), [scripts/pre-commit-check.py](scripts/pre-commit-check.py), [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 | Агентные навыки и хэш-лок | [.agents/README.md](.agents/README.md), [.agents/skills/skills-lock.json](.agents/skills/skills-lock.json) |
 
 ## 3. Команды верификации
@@ -47,6 +48,8 @@ composer validate --strict
 composer test
 composer analyse
 composer cs-check
+python scripts/validate-docs.py
+python scripts/pre-commit-check.py --all --no-php-tools
 composer audit --no-interaction
 ```
 

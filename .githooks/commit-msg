@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+# Commit-msg hook (К8): Conventional Commits + политика трейлера Release-Note.
+set -eu
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+PYTHON_BIN=""
+for candidate in python3 python; do
+  if command -v "$candidate" >/dev/null 2>&1; then
+    if "$candidate" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 8) else 1)' >/dev/null 2>&1; then
+      PYTHON_BIN="$candidate"
+      break
+    fi
+  fi
+done
+
+if [ -z "$PYTHON_BIN" ]; then
+  printf '[FAIL] Python 3.8+ is required for .githooks/commit-msg.\n' >&2
+  exit 1
+fi
+
+exec "$PYTHON_BIN" scripts/commit-msg-check.py "$1"

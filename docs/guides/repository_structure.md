@@ -17,10 +17,9 @@
 | `docs/runbooks/` | Runbooks диагностики ошибок и отката | [docs/runbooks/README.md](../runbooks/README.md) |
 | `docs/adr/` | Архитектурные решения (MADR ADR) | [docs/adr/README.md](../adr/README.md) |
 | `scripts/` | Скрипты восстановления окружения и валидации | [scripts/README.md](../../scripts/README.md) |
+| `.githooks/` | Версионируемые Git-хуки качества (К8, режим `100755`) | [.githooks/README.md](../../.githooks/README.md) |
 | `.agents/` | Тонкий якорь правил и локальные физические навыки | [.agents/README.md](../../.agents/README.md) |
 | `.github/` | GitHub Actions CI, шаблон PR, конфигурация Dependabot | [ci.yml](../../.github/workflows/ci.yml), [dependabot.yml](../../.github/dependabot.yml) |
-
-> Примечание: каталог `.githooks/` добавляется в контуре К8 и регистрируется здесь сразу при появлении.
 
 ## Границы зависимостей (Dependency Rules)
 

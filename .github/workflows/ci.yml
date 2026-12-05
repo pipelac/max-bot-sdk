@@ -98,3 +98,102 @@ jobs:
 
       - name: Check code style
         run: php-cs-fixer fix --config=.php-cs-fixer.dist.php --dry-run --diff --allow-risky=yes
+
+  docs-and-contracts:
+    name: Docs, Rules & Contracts Gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate docs, agent rules, skills-lock and contracts
+        run: python3 scripts/validate-docs.py
+
+      - name: Run static antipattern and secret checks (all tracked files)
+        run: python3 scripts/pre-commit-check.py --all --no-php-tools
+
+  commit-policy:
+    name: Commit Policy (Conventional Commits + Release-Note)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate commits in PR or push
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            RANGE="HEAD~1..HEAD"
+          fi
+          for sha in $(git rev-list "$RANGE"); do
+            msg="$(git log -1 --format=%B "$sha")"
+            python3 scripts/commit-msg-check.py --text "$msg"
+          done
+
+  security-and-sbom:
+    name: Security Audit, SAST & CycloneDX SBOM
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: json, mbstring, curl
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Composer vulnerability audit
+        run: composer audit --no-interaction
+
+      - name: Semgrep PHP SAST
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: p/php
+          generateSarif: false
+
+      - name: Generate CycloneDX SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+
+      - name: Upload CycloneDX SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          retention-days: 30

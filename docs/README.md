@@ -37,7 +37,7 @@
 - [guides/engineering_standards.md](guides/engineering_standards.md) — SRE-стандарты, таймауты, retry, идемпотентность и контракт наблюдаемости К5 (К7).
 - [guides/release_management.md](guides/release_management.md) — SemVer, CycloneDX SBOM, лицензии и supply chain (К7).
 - Безопасность (AppSec, К7): [security/README.md](security/README.md), [rbac_and_access.md](security/rbac_and_access.md), [stride_threat_model.md](security/stride_threat_model.md), [secrets_and_break_glass.md](security/secrets_and_break_glass.md).
-- Локальные контракты каталогов: [src/README.md](../src/README.md), [tests/README.md](../tests/README.md), [cfg/README.md](../cfg/README.md), [contracts/README.md](../contracts/README.md), [scripts/README.md](../scripts/README.md), [.agents/README.md](../.agents/README.md).
+- Локальные контракты каталогов: [src/README.md](../src/README.md), [tests/README.md](../tests/README.md), [cfg/README.md](../cfg/README.md), [contracts/README.md](../contracts/README.md), [scripts/README.md](../scripts/README.md), [.githooks/README.md](../.githooks/README.md), [.agents/README.md](../.agents/README.md).
 - Машиночитаемые контракты (К4): [contracts/error_codes.json](../contracts/error_codes.json), [contracts/config.schema.json](../contracts/config.schema.json), [contracts/webhook_update.schema.json](../contracts/webhook_update.schema.json).
 - Базовые документы корня: [README.md](../README.md), [CONTRIBUTING.md](../CONTRIBUTING.md), [SECURITY.md](../SECURITY.md), [CHANGELOG.md](../CHANGELOG.md).
 
