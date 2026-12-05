@@ -1,0 +1,10 @@
+# CODEOWNERS для pipelac/max-bot-sdk
+# Базовый владелец подтверждён по git remote (github.com/pipelac/max-bot-sdk)
+
+* @pipelac
+
+/.github/ @pipelac
+/.githooks/ @pipelac
+/contracts/ @pipelac
+/docs/security/ @pipelac
+/composer.json @pipelac

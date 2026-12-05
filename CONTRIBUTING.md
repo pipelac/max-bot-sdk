@@ -11,10 +11,31 @@
 ## Установка
 
 ```bash
-git clone <repository-url>
-cd Max
-composer install
+git clone https://github.com/pipelac/max-bot-sdk.git
+cd max-bot-sdk
+# Автоматическое восстановление окружения (hooks, зависимости, .env, smoke-check):
+# Linux / macOS:
+./scripts/restore-workspace.sh
+# Windows (PowerShell 5.1+):
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/restore-workspace.ps1
 ```
+
+Скрипты восстановления: [scripts/restore-workspace.sh](scripts/restore-workspace.sh), [scripts/restore-workspace.ps1](scripts/restore-workspace.ps1). Шаблон переменных окружения — [.env.example](.env.example).
+
+## Формат коммитов и релизные заметки
+
+Репозиторий использует **Conventional Commits** (`<type>(<scope>): <description>`).
+Для пользовательских изменений (`feat`, `fix` и breaking-коммитов с `!`) обязателен трейлер:
+
+```text
+Release-Note: Краткое описание изменения для CHANGELOG
+```
+
+Если изменение не влияет на пользователей, укажите `Release-Note: none`.
+
+## Безопасность
+
+Об уязвимостях сообщайте приватно согласно [SECURITY.md](SECURITY.md). Никогда не коммитьте `.env`, `cfg/config.ini`, ключи и реальные токены.
 
 ## Код-стайл
 
